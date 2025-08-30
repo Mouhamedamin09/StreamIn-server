@@ -355,17 +355,6 @@ app.get("/health", (req, res) => {
   res.status(200).json({ status: "OK", timestamp: new Date().toISOString() });
 });
 
-// Serve static files from the dist folder (React frontend)
-if (process.env.NODE_ENV === "production") {
-  // Serve static files
-  app.use(express.static(path.join(__dirname, "../dist")));
-
-  // Handle React Router - serve index.html for all routes
-  app.get("*", (req, res) => {
-    res.sendFile(path.join(__dirname, "../dist", "index.html"));
-  });
-}
-
 // Clean up inactive sessions periodically
 setInterval(() => {
   const now = Date.now();
